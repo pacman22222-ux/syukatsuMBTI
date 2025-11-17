@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>適性企業診断</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ===== 全体レイアウト ===== */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(248, 250, 252, 0.98);
+      border-radius: 24px;
+      box-shadow:
+        0 20px 40px rgba(15, 23, 42, 0.35),
+        0 0 0 1px rgba(148, 163, 184, 0.15);
+      padding: 32px 24px 40px;
+    }
+    @media (min-width: 768px) {
+      .card {
+        padding: 40px 40px 48px;
+        border-radius: 28px;
+      }
+    }
+
+    /* ===== ヘッダー ===== */
+    .title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #020617;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: #1d4ed8;
+      margin-bottom: 16px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 880px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .info-block {
+      background: #eff3fb;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .info-block strong {
+      color: #111827;
+    }
+
+    /* ===== ボタン ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #f9fafb;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.4);
+      filter: brightness(1.02);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+      filter: brightness(0.97);
+    }
+
+    /* ===== 質問フォーム ===== */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 28px 0 8px;
+      color: #111827;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+    }
+    .section-caption {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .scale-legend {
+      font-size: 0.8rem;
+      color: #4b5563;
+      background: #e5e7eb;
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: inline-flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .scale-legend span {
+      white-space: nowrap;
+    }
+
+    .questions-wrapper {
+      max-height: 580px;
+      overflow: auto;
+      padding-right: 4px;
+      margin-top: 4px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .question-block {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .question-block:last-child {
+      border-bottom: none;
+    }
+    .question-label {
+      font-size: 0.88rem;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+    .question-meta {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.8rem;
+      color: #374151;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .option-item input {
+      accent-color: #2563eb;
+    }
+
+    /* ===== 結果表示 ===== */
+    .result-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      display: none;
+    }
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.08);
+      color: #166534;
+      margin-bottom: 10px;
+    }
+    .result-code {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 0.95rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #111827;
+      color: #e5e7eb;
+    }
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0 8px;
+    }
+    .result-desc {
+      font-size: 0.9rem;
+      color: #374151;
+      white-space: pre-wrap;
+      line-height: 1.8;
+    }
+    .company-list {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #111827;
+    }
+    .company-list-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.86rem;
+    }
+    .company-pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .company-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 0.78rem;
+      color: #374151;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+      gap: 8px;
+      align-items: center;
+    }
+    .error-text {
+      font-size: 0.78rem;
+      color: #b91c1c;
+      display: none;
+    }
+
+    /* スクロールバー（見た目を少しだけ整える） */
+    .questions-wrapper::-webkit-scrollbar {
+      width: 8px;
+    }
+    .questions-wrapper::-webkit-scrollbar-track {
+      background: #e5e7eb;
+      border-radius: 999px;
+    }
+    .questions-wrapper::-webkit-scrollbar-thumb {
+      background: #9ca3af;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="card">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        適性企業診断 – 16タイプ
+      </div>
+      <h1 class="title">適性企業診断</h1>
+      <p class="subtitle">
+        「会社の内外」「既存 or 新規」「データ or 生の声」「短期 or 長期」――
+        あなたの意思決定のクセから、16タイプ×適性企業イメージを診断します。
+      </p>
+
+      <div class="intro-grid">
+        <div>
+          <div class="info-block" style="margin-bottom:8px;">
+            <strong>診断方法</strong><br />
+            以下の100問に直感でお答えください。<br />
+            回答はすべて
+            <strong>1「よく当てはまる」〜5「全く当てはまらない」</strong> の5段階です。
+          </div>
+          <div class="info-block">
+            <strong>診断で分かること</strong><br />
+            ・あなたが力を発揮しやすい「仕事のフィールド」（内向き / 外向き）<br />
+            ・既存事業の磨き込み / 新規事業・ゼロイチ、どちらにワクワクするか<br />
+            ・データ重視 / 生の声・現場重視、どちらで判断しがちか<br />
+            ・短期的な成果 / 長期的な変化、どちらをより大切にするか
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div class="info-block">
+            <strong>所要時間の目安</strong><br />
+            5〜10分程度。深く考えず、「なんとなく自分はこっち」と思う方を選んでください。
+          </div>
+          <button class="btn btn-primary" type="button" onclick="scrollToQuestions()">
+            診断をはじめる
+            <span style="font-size:1rem;">▶</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="questionTop">
+        質問（100問）
+      </h2>
+      <p class="section-caption">
+        それぞれの項目について、あなたにどのくらい当てはまるかを選んでください。
+      </p>
+
+      <div class="scale-legend">
+        <span>1：よく当てはまる</span>
+        <span>2：やや当てはまる</span>
+        <span>3：どちらとも言えない</span>
+        <span>4：あまり当てはまらない</span>
+        <span>5：全く当てはまらない</span>
+      </div>
+
+      <form id="quizForm">
+        <div class="questions-wrapper">
+          <!-- 質問はJSで自動生成してもよいが、ここではHTML側でなくJSで生成する -->
+          <!-- プレースホルダー：JSで差し込む -->
+          <div id="questionsContainer"></div>
+        </div>
+
+        <div class="submit-row">
+          <span class="error-text" id="errorText">未回答の質問があります。</span>
+          <button class="btn btn-primary" type="button" onclick="calculateResult()">
+            診断する
+          </button>
+        </div>
+      </form>
+
+      <div class="result-section" id="resultSection">
+        <div class="result-badge">
+          診断結果
+          <span id="resultCodeBadge" class="result-code"></span>
+        </div>
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-desc" id="resultDesc"></div>
+        <div class="company-list" id="companyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 質問データ =====
+    // positive: 同意(1〜2)したときにポイントが加算される側のタイプ記号
+    // 1 = よく当てはまる, 5 = 全く当てはまらない
+    const questions = [
+      // A軸 1-25: すべて外向き(y)ポジティブ
+      { no: 1,  text: "友だちと遊ぶとき、家より外に出たいほうだ。",                 positive: "y" },
+      { no: 2,  text: "初めての人と話すのはあまり抵抗がない。",                       positive: "y" },
+      { no: 3,  text: "家にいるより、外の刺激があるほうが好き。",                     positive: "y" },
+      { no: 4,  text: "人の多い場所に行くのは楽しい。",                               positive: "y" },
+      { no: 5,  text: "外に出ると、新しい発見が多い気がする。",                       positive: "y" },
+      { no: 6,  text: "SNSで知らない人と関わるのは平気。",                           positive: "y" },
+      { no: 7,  text: "お店やカフェを開拓したいタイプだ。",                           positive: "y" },
+      { no: 8,  text: "家の中より外の方がワクワクする。",                             positive: "y" },
+      { no: 9,  text: "イベントやフェスが好きだ。",                                   positive: "y" },
+      { no: 10, text: "旅行先では、知らない場所に積極的に行きたい。",               positive: "y" },
+      { no: 11, text: "新しい友だちを作るのは得意なほうだ。",                         positive: "y" },
+      { no: 12, text: "外の変化に触れるとテンションが上がる。",                       positive: "y" },
+      { no: 13, text: "家にこもっていると飽きる。",                                   positive: "y" },
+      { no: 14, text: "買い物はネットより実店舗が好き。",                             positive: "y" },
+      { no: 15, text: "できるだけ外に出たいタイプだ。",                               positive: "y" },
+      { no: 16, text: "新しいコミュニティに入るのが好き。",                           positive: "y" },
+      { no: 17, text: "初対面の人との会話が苦にならない。",                           positive: "y" },
+      { no: 18, text: "出かける予定があると嬉しい。",                                 positive: "y" },
+      { no: 19, text: "外の情報や空気を感じたい。",                                   positive: "y" },
+      { no: 20, text: "外での活動の方が元気になる。",                                 positive: "y" },
+      { no: 21, text: "外でランチや散歩するのが好き。",                               positive: "y" },
+      { no: 22, text: "家にこもると少し不安になる。",                                 positive: "y" },
+      { no: 23, text: "外の刺激からアイデアが生まれる。",                             positive: "y" },
+      { no: 24, text: "外出が多いほど自分らしいと思う。",                             positive: "y" },
+      { no: 25, text: "内向きより外向きの性格だと思う。",                             positive: "y" },
+
+      // B軸 26-50: 既存(b) vs 新規(s)
+      { no: 26, text: "いつものやり方が安心する。",                                   positive: "b" },
+      { no: 27, text: "新しいものを見ると試したくなる。",                             positive: "s" },
+      { no: 28, text: "行きつけのお店があるほうが落ち着く。",                         positive: "b" },
+      { no: 29, text: "新作や新グッズが出るとワクワクする。",                         positive: "s" },
+      { no: 30, text: "同じメニューを頼みがち。",                                     positive: "b" },
+      { no: 31, text: "まだ見たことないものに惹かれる。",                             positive: "s" },
+      { no: 32, text: "いつもの習慣が崩れると不安。",                                 positive: "b" },
+      { no: 33, text: "新しい趣味をすぐ始めたくなる。",                               positive: "s" },
+      { no: 34, text: "服はよく着るお気に入りが決まっている。",                       positive: "b" },
+      { no: 35, text: "未知の場所に行くとテンション上がる。",                         positive: "s" },
+      { no: 36, text: "ルーティンが好き。",                                           positive: "b" },
+      { no: 37, text: "新しいアイデアを考えるのが好き。",                             positive: "s" },
+      { no: 38, text: "変化は苦手なほうだ。",                                         positive: "b" },
+      { no: 39, text: "初めてのことに挑戦するのが好きだ。",                           positive: "s" },
+      { no: 40, text: "いつものメンバーの方が落ち着く。",                             positive: "b" },
+      { no: 41, text: "新しい友だちを作りたい。",                                     positive: "s" },
+      { no: 42, text: "使い慣れたやり方を手放したくない。",                           positive: "b" },
+      { no: 43, text: "まだやったことのない体験に惹かれる。",                         positive: "s" },
+      { no: 44, text: "何度も同じ場所に行く方が好き。",                               positive: "b" },
+      { no: 45, text: "これまでにない選択肢に魅力を感じる。",                         positive: "s" },
+      { no: 46, text: "いつものものをずっと使い続けたい。",                           positive: "b" },
+      { no: 47, text: "変化があるほうが楽しい。",                                     positive: "s" },
+      { no: 48, text: "新しいルールはすぐ覚えられるタイプ。",                         positive: "s" },
+      { no: 49, text: "古いものを守りたい。",                                         positive: "b" },
+      { no: 50, text: "新しいものはとりあえず試す。",                                 positive: "s" },
+
+      // C軸 51-75: データ(a) vs 声(k)
+      { no: 51, text: "何か買うときは口コミや評価点数をまず見る。",                   positive: "a" },
+      { no: 52, text: "口コミより友だちの意見の方を信じる。",                         positive: "k" },
+      { no: 53, text: "数字で比較するのが好きだ。",                                   positive: "a" },
+      { no: 54, text: "空気感の方が大事だと感じる。",                                 positive: "k" },
+      { no: 55, text: "ランキングをよくチェックする。",                               positive: "a" },
+      { no: 56, text: "おすすめは人から聞いて決めるほうが安心。",                     positive: "k" },
+      { no: 57, text: "選ぶときはスペックや性能を気にする。",                         positive: "a" },
+      { no: 58, text: "直感で「こっちが良さそう」と選ぶことが多い。",                 positive: "k" },
+      { no: 59, text: "レビューを細かく読む。",                                       positive: "a" },
+      { no: 60, text: "店員さんの雰囲気が良いと買いたくなる。",                       positive: "k" },
+      { no: 61, text: "客観的データがあると安心。",                                   positive: "a" },
+      { no: 62, text: "相手の表情や反応をよく見る方だ。",                             positive: "k" },
+      { no: 63, text: "数字を見ればだいたい判断できる。",                             positive: "a" },
+      { no: 64, text: "体験談を聞くと気持ちが動く。",                                 positive: "k" },
+      { no: 65, text: "論理的に考える癖がある。",                                     positive: "a" },
+      { no: 66, text: "感覚・フィーリングで決めたい。",                               positive: "k" },
+      { no: 67, text: "比較表を見るのが好きだ。",                                     positive: "a" },
+      { no: 68, text: "相手の感情に引っ張られやすい。",                               positive: "k" },
+      { no: 69, text: "問題の理由をデータで考えたい。",                               positive: "a" },
+      { no: 70, text: "気持ちや感覚はとても大事だと思う。",                           positive: "k" },
+      { no: 71, text: "調べることが苦にならない。",                                   positive: "a" },
+      { no: 72, text: "いろんな人の話を聞くのが好きだ。",                             positive: "k" },
+      { no: 73, text: "数字の変化に敏感だ。",                                         positive: "a" },
+      { no: 74, text: "人の気持ちの変化に敏感だ。",                                   positive: "k" },
+      { no: 75, text: "理屈より「しっくりくるか」で決める。",                         positive: "k" },
+
+      // D軸 76-100: 短期(o) vs 長期(w)
+      { no: 76, text: "効果がすぐ出るほうが嬉しい。",                                 positive: "o" },
+      { no: 77, text: "時間をかければ大きく育つものに魅力を感じる。",                 positive: "w" },
+      { no: 78, text: "今日できることは今日やりたい。",                               positive: "o" },
+      { no: 79, text: "ゆっくり積み重ねる方が得意。",                                 positive: "w" },
+      { no: 80, text: "すぐ成果が分かるものが好き。",                                 positive: "o" },
+      { no: 81, text: "長期目標を立てるのが好きだ。",                                 positive: "w" },
+      { no: 82, text: "すぐ動きたいタイプだ。",                                       positive: "o" },
+      { no: 83, text: "何年もかけて取り組むことが苦にならない。",                     positive: "w" },
+      { no: 84, text: "短期間で結果を見たい。",                                       positive: "o" },
+      { no: 85, text: "大きく育てるほうがやりがいがある。",                           positive: "w" },
+      { no: 86, text: "すぐ結果が出ないと不安になる。",                               positive: "o" },
+      { no: 87, text: "時間がかかることでも価値を感じる。",                           positive: "w" },
+      { no: 88, text: "すぐ成果が見える活動が得意だ。",                               positive: "o" },
+      { no: 89, text: "ゆっくりしたペースの方が合っている。",                         positive: "w" },
+      { no: 90, text: "早く答えを出したいタイプだ。",                                 positive: "o" },
+      { no: 91, text: "長期的な計画を考えるのが好き。",                               positive: "w" },
+      { no: 92, text: "スピード感があると燃える。",                                   positive: "o" },
+      { no: 93, text: "成果が出るまで時間がかかっても平気だ。",                       positive: "w" },
+      { no: 94, text: "即断即決しがち。",                                             positive: "o" },
+      { no: 95, text: "長い旅のような取り組みが好きだ。",                             positive: "w" },
+      { no: 96, text: "すぐにできることから始めたい。",                               positive: "o" },
+      { no: 97, text: "続ければ形になるものが好きだ。",                               positive: "w" },
+      { no: 98, text: "小さく早く成功したい。",                                       positive: "o" },
+      { no: 99, text: "大きな成果は時間をかけるものだと思う。",                       positive: "w" },
+      { no: 100,text: "“今すぐ”動けることを優先したい。",                             positive: "o" },
+    ];
+
+    // ===== タイプ情報 =====
+      const typeData = {
+      tbao: {
+        name: "リフォーマー（Reformer）",
+        desc:
+"あなたは「今あるものを、もっと良くできるはずだ」という感覚を、ほとんど無意識のレベルで持っている人です。誰かに頼まれたわけでもないのに、動線の悪さやムダな手順、意味のない待ち時間を見つけると、心のどこかがムズムズして落ちつかなくなることはありませんか。それはあなたの中に、“仕組みを整えるセンサー”が標準装備されているからです。周りの人が「まあこんなものだよ」と流してしまうような小さな不便を、あなたはちゃんと見つけてしまう。だからこそ、他の人からは「細かいところによく気づくね」「気がきくよね」と言われることも多いでしょう。 \n\n一方で、その感度の高さゆえに、生きづらさを感じる場面もあるかもしれません。「こうすればもっとスムーズなのに」と分かっていても、組織の事情や人間関係を考えると、簡単には変えられないことも多いからです。あなたが本気を出せばもっと良くなると分かっていても、周りの温度感とのギャップにモヤモヤしたり、「自分ばかり気にしすぎなのかな」と自分を責めてしまうこともあるかもしれません。でも、そのモヤモヤこそが、実はあなたの才能の源泉です。あなたは“粗さ”や“ムダ”を見抜くことで、誰かの時間や心の余裕を守ろうとしているのです。 \n\nリフォーマータイプのあなたが本当に報われる瞬間は、「あなたが直してくれたおかげで、前よりずっと楽になった」と言われたときです。スポットライトの中心に立つことよりも、舞台裏で仕組みを整え、みんなが安心して動ける土台を作ることに喜びを感じるはずです。向いている環境は、業務フローやプロセスが複雑で、改善の余地が大きいところ。日本製鉄のような大規模な生産現場、コマツのように現場の効率が命のメーカー、オムロンのような制御機器・オートメーションの世界などでは、あなたの「気づき」と「こだわり」が、そのまま組織全体のクオリティを底上げする力になります。あなたのその“うるささ”は、決して欠点ではなく、誰かの毎日を静かに助けている大事な才能です。",
+        companies: ["日本製鉄", "コマツ", "オムロン"],
+      },
+      tbaw: {
+        name: "アーキテクト（Architect）",
+        desc:
+"あなたは、物事をいつも「構造」で見ているタイプです。目に映っている出来事やトラブルの裏側に、どんなルールや仕組みの歪みがあるのかを自然と考えてしまう癖があるはずです。同じ問題が何度も起きている場面を見ると、「これは人の頑張りの問題じゃなくて、設計そのものを変えないとダメだ」と直感的に分かってしまう。だからこそ、一時的な対処や根性論だけで乗り切ろうとする空気には、少し冷めた目を向けてしまうこともあるかもしれません。あなたにとって、本当に意味のある仕事とは、“これから先も繰り返し使える仕組み”をつくることだからです。 \n\nアーキテクトタイプのあなたは、短期的に派手な成果を出す人ではないかもしれません。むしろ、じわじわと時間をかけて、組織の流れやルールを少しずつ変えていくタイプです。そのため、表面的には「慎重で、おとなしい人」に見えることもあるでしょう。でも内側では、「この制度をこう変えれば、5年後の負担は大きく減る」「ここで投資しておかないと、10年後に危ない」といった長期的なシミュレーションが、常に静かに動いています。あなたは、“今だけの正解”ではなく、“未来に耐えられる正解”を選ぼうとする人です。 \n\nそんなあなたが輝くのは、大きな組織や社会インフラに関わるようなフィールドです。日立製作所のように多様な社会インフラを抱える企業、三菱UFJフィナンシャル・グループやNTTデータのように巨大なシステムや金融の流れを扱う組織では、「全体最適」や「長期安定」を見据えた視点が、とても重要になります。目先の数字だけでなく、10年後・20年後のリスクや成長余地まで含めて考えられるあなたは、大きな船の“航路”を設計する人にとても向いています。あなたが今感じている「このままで本当にいいのか？」という違和感は、未来からのサインかもしれません。",
+        companies: ["日立製作所", "三菱UFJフィナンシャル・グループ", "NTTデータ"],
+      },
+      tbko: {
+        name: "レスキュー（Rescue）",
+        desc:
+"あなたは、人の「困った」という小さなサインを見逃せない人です。明るくふるまっていても、どこかぎこちない笑顔や、返事の遅さ、いつもより少し元気のない声色――そういった微妙な変化にすぐ気づいてしまう繊細な感受性を持っています。本当は自分の仕事だけに集中した方が効率は良いと分かっていても、目の前に困っている人がいれば、つい手を止めてしまう。あなたはそれを「自分の甘さ」だと思うかもしれませんが、周りから見れば、それこそがあなたにしかない大事な強みです。 \n\nレスキュータイプのあなたは、「仕組み」よりも「今ここで困っている人」を優先しがちです。そのため、長期的な計画を立てることや、自分の成長だけに集中することが、ときどき後回しになってしまうかもしれません。でも、それはあなたが弱いからではなく、「誰かの苦しさを放置してまで、自分だけ先に進みたくない」という、誠実さの表れです。人の気持ちに寄りそい、現場に近いところで問題をほぐしていくあなたの存在は、数字に表れない形で組織を支えています。 \n\nもちろん、ときには「なんで自分ばかり頼られるんだろう」と疲れてしまうこともあるでしょう。それでも、あなたに救われた人は必ずいます。味の素のように生活に寄りそう食品メーカー、クボタのように“現場”と密接に結びついた機械メーカー、明治ホールディングスのように人の健康や安心に関わる企業などでは、あなたのような人がいることで、現場の声がちゃんと上に届き、働く人やお客様の安心感が守られます。あなたの優しさは、決して「損な性格」ではありません。それは、組織の中でいちばん目に見えにくく、けれど本当に価値のある“セーフティネット”そのものです。",
+        companies: ["味の素", "クボタ", "明治ホールディングス"],
+      },
+      tbkw: {
+        name: "ガーデナー（Gardener）",
+        desc:
+"あなたは、組織やコミュニティを「育てるもの」として捉えている人です。人間関係がギスギスしている場所や、短期的な成果だけを追い続けて疲弊している環境を見ると、胸の奥がキュッと苦しくなりませんか。あなたは、数字が良くても「この空気のまま続けて大丈夫だろうか」と感じてしまう、独特の感性を持っています。周りが見落としがちな“雰囲気”や“価値観”に敏感で、その変化を誰より早く察知できるのです。 \n\nガーデナータイプのあなたは、派手な改革を好みません。一気に何かを変えるより、時間をかけてじっくり信頼関係を築き、少しずつ文化の方向性を変えていくことに価値を感じます。そのため、短期の結果だけを求められる場では、「自分のやっていることに意味はあるのだろうか」と不安になることもあるでしょう。でも実際には、あなたが「丁寧さ」や「誠実さ」を守ってくれているからこそ、組織が長く持ちこたえる、ということは少なくありません。あなたは、人が安心して働き続けられる“土壌”を整えているのです。 \n\n資生堂のようにブランドと文化を大切にする企業、富士フイルムホールディングスのように長い歴史の中で何度も事業を転換してきた企業、JFEホールディングスのように大規模な現場と長期視点が欠かせない企業では、「人が誇りを持てる空気」を作ることが非常に重要です。あなたには、場の空気の変化を感じ取り、小さな声を拾い、時間をかけて人を支える力があります。すぐに評価されたり、目立ったりするタイプではないかもしれません。でも、あなたがコツコツと撒いた“信頼”と“安心”の種は、何年か経ったときに、周りの人の「ここで働けてよかった」という言葉となって返ってくるはずです。",
+        companies: ["資生堂", "富士フイルムホールディングス", "JFEホールディングス"],
+      },
+      tsao: {
+        name: "テスター（Tester）",
+        desc:
+"あなたは、「とりあえずやってみる」ことに迷いが少ない人です。頭の中で完璧な答えが出るまで動けないタイプではなく、「動きながら考えたほうが早い」と本能的に分かっているタイプと言えます。新しいアイデアが出てきたとき、それが完全に練られていなくても、「小さく試す方法はないかな？」と考え始めるのではないでしょうか。あなたにとって失敗は、“やってはいけないこと”ではなく、“次の改善ネタ”です。だからこそ、周りが慎重になりすぎて動けない場面でも、あなたが一歩目を踏み出し、実際のデータや反応を持ち帰る役割を担うことができます。 \n\nテスタータイプのあなたは、行動と検証のサイクルがとにかく速い一方で、「考えが浅い」と誤解されてしまうこともあるかもしれません。でも実際は、あなたほど現実的な人もそう多くはありません。机上でどれだけ議論しても、やってみないと分からないことがあるという現実を、あなたは誰よりもよく知っているからです。もちろん、準備不足のまま突っ込み過ぎて後悔した経験もあるでしょう。その痛い記憶さえも、あなたはちゃんと次に生かそうとします。あなたの中には、「やらずに後悔するより、やってから反省したい」という強い価値観があるのです。 \n\nTDKやキーエンスのように技術とビジネスの間で素早く試作品・提案を回していく企業、リクルートホールディングスのように新サービスや新事業を次々と試す文化のある企業では、「まず実行してみる勇気」と「数字を見て学び直す冷静さ」を両方持つ人材が重宝されます。あなたは、完璧な青写真を描く人ではなく、“試行錯誤を回し続ける人”。その姿勢は、変化の速い時代において、組織が前に進み続けるための大きな推進力になります。",
+        companies: ["TDK", "キーエンス", "リクルートホールディングス"],
+      },
+      tsaw: {
+        name: "リサーチャー（Researcher）",
+        desc:
+"あなたは、「今この瞬間の流行」よりも、「これから何が当たり前になっていくのか」に強く興味を持つ人です。深く掘り下げて考えることが好きで、ひとつのテーマについて長く調べ続けたり、論文やデータを読み漁ったりすることも苦にならないタイプでしょう。表面的には穏やかで落ち着いて見えますが、頭の中では常に「10年後、社会はどう変わっているだろう」「この技術が成熟したら、どんな産業が生まれるだろう」といった問いが静かに巡っているはずです。 \n\nリサーチャータイプのあなたは、短期的な成果を求められすぎると疲れてしまいます。「すぐに売上につながるの？」と聞かれても、「そんな簡単な話じゃない」と感じてしまうことも多いでしょう。それは、あなたが夢見がちな理想主義者だからではありません。むしろ逆で、「本当に価値のある仕事は、時間がかかるものだ」ととても現実的に理解しているからです。だからこそ、一見遠回りに見えるような勉強や研究、地道な情報収集に意味を見出せるのです。 \n\n信越化学工業や三菱ケミカルグループ、旭化成のように、素材・ケミカル・ライフサイエンスなど長期視点で技術や事業を育てていく企業では、リサーチャー型の人が未来の柱を作っています。あなたは、派手なプレゼンが得意なタイプではないかもしれませんが、「なぜそれが重要なのか」をじっくり説明することができます。時間を味方にするあなたの姿勢は、“すぐに結果を求められがちな世の中”に対する、静かなカウンターでもあります。焦る必要はありません。あなたが積み上げた知識と洞察は、ある日突然、周りから強く求められる日がやってきます。",
+        companies: ["信越化学工業", "三菱ケミカルグループ", "旭化成"],
+      },
+      tsko: {
+        name: "プランナー（Planner）",
+        desc:
+"あなたは、「こうなったらいいのに」という小さな願いを拾い集めて、形に変えていくのが得意なタイプです。人の愚痴やぼやきを聞いていると、それをそのまま聞き流すのではなく、「じゃあ、こういう仕組みを作ればいいんじゃない？」と自然に発想が動き出すのではないでしょうか。頭の中にいつもいくつかのアイデアが同時に浮かんでいて、「これとこれを組み合わせたら、もっと便利になりそう」と考えるのが好きな人です。 \n\nプランナータイプのあなたは、完璧なアイデアよりも、「今できる一歩」を重視する現実派です。最初から100点を目指すより、60点でもいいからとりあえず形にしてみて、反応を見ながら改善していく方がしっくりくるはずです。そのため、慎重な人からは「少し突っ走りすぎじゃない？」と言われることもあるかもしれません。しかし、実際に形になったものがなければ、議論も進まないのも事実です。あなたは、その“最初のたたき台”をつくる勇気を持っている人です。 \n\nサントリーホールディングスのようにブランドを次々生み出していく企業、任天堂のように遊びそのものを企画する企業、日清食品ホールディングスのように日常の食をクリエイティブに変えていく企業では、「人の声」と「新しい形」を繋ぐセンスが求められます。あなたは、専門家だけでも、現場だけでも成り立たない“ちょうど中間”のポジションに立つことができます。アイデアを考える力、動きながら学ぶ柔軟さ、そして人の声に耳を傾ける素直さ。そのすべてが合わさって、あなたは“現場発の新しい企画”を次々と生み出していくのです。",
+        companies: ["サントリーホールディングス", "任天堂", "日清食品ホールディングス"],
+      },
+      tskw: {
+        name: "デザイナー（Designer）",
+        desc:
+"あなたは、「人が心地よく生きられるかどうか」をとても大切にする人です。モノやサービスそのものだけでなく、その周りにある空気感やストーリー、世界観に強く惹かれる傾向があります。例えば、部屋のインテリアや、使う道具、仕事道具の配置などに、自分なりのこだわりがあったりしませんか。「なんとなく居心地が悪い」「もう少しこうだったら落ち着くのに」といった感覚的な違和感を見逃さず、どうすればその場が“自分たちらしくなるか”を考え続けるタイプです。 \n\nデザイナータイプのあなたは、表に立って派手にアピールするよりも、背景を丁寧に整えることに価値を置きます。短期で結果が出る仕事よりも、じわじわと生活や働き方を変えていく仕掛けづくりに惹かれるでしょう。そのため、目に見える数字で評価される場より、「この空間が好き」「このブランドは信頼できる」といった言葉を大切にする場の方が、自分らしくいられるはずです。あなたの美意識や価値観は、ときどき「細かすぎる」「こだわりが強い」と言われるかもしれません。しかし、その“細部への気づき”があるからこそ、他の人には作れない空間や体験を生み出すことができます。 \n\nパナソニックやソニーグループのように、人の暮らしとテクノロジーを組み合わせて未来の生活像を描く企業、トヨタ自動車のようにモビリティの未来を含めて「移動する体験」を再設計していく企業は、目に見える製品だけでなく、その周りのストーリーや使われ方をデザインする視点を求めています。あなたは、単なる“センスの良い人”ではありません。人が安心して自分らしくいられる空間や時間を構想し、それを形に落とし込むことができる、静かな創造者なのです。",
+        companies: ["パナソニック", "ソニーグループ", "トヨタ自動車"],
+      },
+      ybao: {
+        name: "ハンター（Hunter）",
+        desc:
+"あなたは、「外の世界で何が起きているか」がとても気になる人です。新しいお店、新しいアプリ、流行の音楽やファッション、SNSで話題になっているもの…そういった“今、外で動いているもの”に対して、自然とアンテナが立ってしまいます。同じ場所にじっとしているより、外を見回しながら「次に面白そうな波はどこか？」を探している感覚に近いかもしれません。あなたは、人より少し早く、“空気の変化”に気づくことができるタイプです。 \n\nハンタータイプのあなたは、細かい内側のルールや調整に時間をかけるより、「どこで勝負するか」を決めることに強い価値を置きます。環境が変わることにワクワクしやすく、安定しすぎると物足りなくなってしまうこともあるでしょう。それは、あなたが落ち着きがないからではなく、「外の変化に乗ることこそ、自分の力を生かせる」と知っているからです。チャンスを見つけて飛び込み、状況を一気に動かす――その瞬発力こそが、あなたの大きな武器です。 \n\n三菱商事・三井物産・伊藤忠商事のような総合商社は、まさに外の世界の変化をとらえてビジネスチャンスに変えていくフィールドです。資源・食品・インフラ・テクノロジーなど、さまざまな市場を横断しながら、「どこに新しいニーズが生まれているか」を探り続ける仕事は、ハンター型の感性と相性が良いでしょう。あなたが「なんとなく気になる」と感じた違和感や興味は、しばしば未来のニーズの予兆でもあります。その感覚を抑え込むのではなく、大事なレーダーとして磨いていくことが、あなたらしいキャリアにつながっていきます。",
+        companies: ["三菱商事", "三井物産", "伊藤忠商事"],
+      },
+      ybaw: {
+        name: "ナビゲーター（Navigator）",
+        desc:
+"あなたは、物事を「点」ではなく「地図」として捉える人です。ひとつのニュースを見たときも、その裏側にある社会構造や歴史、世界の動きまで含めて考えようとする癖があるのではないでしょうか。「この出来事は、もっと大きな流れの一部分にすぎない」と感じることが多いタイプです。そのため、短期的なブームや目先の勝ち負けに振り回されることを好まず、長いスパンで物事を見ようとします。 \n\nナビゲータータイプのあなたは、意思決定において「今ここ」だけでなく、「5年後・10年後の世界」を頭の中でシミュレーションしています。リスクを恐れているわけではなく、“どこに航路を引くべきか”を真剣に考えているのです。その姿勢は、ときに周囲から「慎重すぎる」「もっと攻めてもいいのに」と見られるかもしれません。しかし、大きな企業や社会インフラに関わる場面では、あなたのような大局観を持つ人が欠かせません。 \n\n住友商事・丸紅・楽天グループのように、多角的な事業ポートフォリオを持ち、新たな分野への投資や撤退を繰り返しながら成長する企業では、「どこに賭けるか」を決めるナビゲーション能力が重要です。あなたは、個人として前に出て戦う戦士というより、大きな船団の航路を決める航海士のような存在です。世界のニュースや経済動向に興味があるなら、その「広い視野」は、きっと将来大きな武器になります。今は“考えすぎ”に見えるその癖も、いずれ「先を読む力」として評価される日が来るでしょう。",
+        companies: ["住友商事", "丸紅", "楽天グループ"],
+      },
+      ybko: {
+        name: "ソルバー（Solver）",
+        desc:
+"あなたは、人と話しているとき、その人が表に出している言葉だけでなく、「本当は何に困っているのか」をつい探ってしまうタイプです。相談を受けたとき、単に共感して相づちを打つだけでなく、「じゃあ、こういう選択肢もあるよ」「こう組み合わせれば解決できるかも」と具体的な提案を返したくなることが多いのではないでしょうか。あなたにとって対話は、ただ気持ちを共有する時間ではなく、“一緒に答えを探すプロセス”なのかもしれません。 \n\nソルバータイプのあなたは、派手なアイデアや新しさを見せることよりも、「目の前の相手にとって、一番役に立つ解決策は何か」を真剣に考えます。そのため、営業トークのような一方的な押し売りには強い違和感を感じるはずです。あなたが心から納得できるのは、「相手の状況をちゃんと理解したうえで、一緒に最適解を組み立てていく」という関わり方です。その姿勢は、短期的な売上だけを追う場より、じっくりと信頼を築いていくビジネスでこそ、真価を発揮します。 \n\n三井不動産・三菱地所・野村不動産のような大手不動産デベロッパーは、物件という“箱”を売るだけでなく、そこに住む人・働く人の生活やビジネスを含めた提案が求められます。あなたの「話を聞き、整理し、条件の中でベストを一緒に考える力」は、そのままプロフェッショナルな“ソリューション営業”の素質と言えます。相手の生活や事業が少し楽になる瞬間に立ち会えることは、あなたにとって大きな喜びになるでしょう。",
+        companies: ["三井不動産", "三菱地所", "野村不動産"],
+      },
+      ybkw: {
+        name: "パートナー（Partner）",
+        desc:
+"あなたは、一度つながった相手との関係を、じっくり時間をかけて育てていくタイプです。初対面から一気に距離を詰めるより、何度かやりとりを重ねる中で、少しずつ信頼を積み重ねていくことに自然な喜びを感じるのではないでしょうか。「この人とは長く付き合っていきたい」と感じた相手に対しては、損得を超えて力になろうとするところがあります。 \n\nパートナータイプのあなたは、「その場さえ乗り切ればいい」という関わり方を好みません。短期的な成果のために無理な提案をしたり、相手に不信感を残したまま終わらせたりすることに、強い抵抗感があるはずです。むしろ、「今はお互いにとってタイミングが違う」と感じれば、あえて引く選択ができる誠実さを持っています。そうやって小さな信用を積み上げていくことで、数年後に「あのときのあなたに頼みたい」と声をかけてもらえるような関係が生まれていきます。 \n\nゴールドマンサックス、みずほフィナンシャルグループ、野村ホールディングスといった大手金融機関では、金融商品そのもの以上に、「誰と一緒に未来を考えるか」という要素が非常に重要です。あなたのように、相手の人生や事業に長く寄り添おうとするスタンスを持つ人は、長期のリレーションシップビジネスで強い信頼を集めることができます。短期勝負の世界では少し不器用に見えるかもしれませんが、時間とともに評価される“関係性のプロ”であることを、どうか忘れないでください。",
+        companies: ["ゴールドマンサックス", "みずほフィナンシャルグループ", "野村ホールディングス"],
+      },
+      ysao: {
+        name: "グロース（Growth）",
+        desc:
+"あなたは、「伸びているもの」に本能的に惹かれる人です。新しいサービスやアプリ、SNSのトレンド、急に話題になったお店やブランドなど、勢いのあるものを見るとワクワクしてしまうのではないでしょうか。ただ消費者として楽しむだけでなく、「どうやってここまで伸ばしたんだろう」「もし自分だったら、こう仕掛けるかも」と考え始めるところに、あなたのグロース気質が表れています。 \n\nグロースタイプのあなたは、スピード感のある環境を好みます。計画を丁寧に作りこんでから動くより、まず市場に出して反応を見ながら改善したいと感じるでしょう。綺麗な理屈より、「数字が伸びているかどうか」を重視する現実派でもあります。その一方で、変化についていけない周りを見て「自分が焦りすぎなのかな」と不安になることもあるかもしれません。でも、あなたがいるからこそ、組織は停滞せず前に進み続けることができます。 \n\nソフトバンクのように新しいビジネスモデルや投資で急成長を続ける企業、AmazonやGoogleのようにデジタル領域でグローバルにスケールしていく企業は、まさに“伸ばすこと”が仕事の中心にあります。あなたの「変化を恐れない気質」「データで結果を見る冷静さ」「次の一手を考え続ける推進力」は、そうした環境で強い武器になります。安定だけを求めるのではなく、「もっと伸ばせるはず」と感じる自分の感覚を、大切にしてあげてください。",
+        companies: ["ソフトバンク", "Amazon", "Google"],
+      },
+      ysaw: {
+        name: "ビジョナリー（Visionary）",
+        desc:
+"あなたは、日常の中に“未来の片鱗”を探してしまう人です。技術の進歩、エネルギー問題、都市のあり方、働き方の変化…。ニュースや本、映画などを通じて触れるさまざまな情報から、「これが本当に広まったら、社会はどう変わるだろう？」と考えはじめることが多いのではないでしょうか。多くの人が「へぇ、すごいね」で終わらせるところで、あなたはその先の世界を静かにイメージしています。 \n\nビジョナリータイプのあなたは、短期的な成果だけを求められると息苦しさを感じます。もちろん数字や実現可能性を無視するわけではありませんが、「それが本当に未来の社会にとって意味があるのか」という視点をどうしても手放せないのです。そのため、「夢見がち」「理想論」と言われてしまうこともあるかもしれません。しかし、今当たり前になっているインフラやサービスも、最初は誰かの“理想”から始まりました。あなたは、その理想の側に立つ人です。 \n\nMicrosoftやPwCコンサルティング、アクセンチュアのような企業は、テクノロジーやビジネスを通じて、産業構造や働き方そのものを変えていくプロジェクトを多く抱えています。あなたの「長期の視点」「社会全体を見渡す広い視野」は、そうした場で大きな価値を生みます。もし今、「自分の考えていることは大きすぎるのでは」と感じているなら、その“大きさ”を誇っていいのかもしれません。あなたの頭の中にある未来図は、必ず誰かの行動のきっかけになります。",
+        companies: ["Microsoft", "PwCコンサルティング", "アクセンチュア"],
+      },
+      ysko: {
+        name: "クリエイター（Creator）",
+        desc:
+"あなたは、「人の感情」から発想するタイプのクリエイターです。何か新しいものを作るとき、最初に浮かぶのは理屈や仕様ではなく、「これを手に取った人はどんな顔をするだろう」というイメージではないでしょうか。友だちや家族のちょっとした一言や、街で見かけた人の仕草、SNSで見た誰かの本音――そういった細かな感情の揺れが、あなたの中ではアイデアの種になります。 \n\nクリエイタータイプのあなたは、机の上で完璧なプランを考えるより、手を動かしながら形を見て考えることを好みます。イラスト、文章、企画、動画、デザイン…。表現の手段は人によって違いますが、「とりあえず試しに作ってみる」ことへの抵抗感が低いのが特徴です。その一方で、自分の作品やアイデアに対してとても厳しく、「まだまだだな」と感じることも多いはずです。それは、あなたが自分の作るものに真剣だからこそ生まれる感情です。 \n\nアサヒグループホールディングスやキリンホールディングス、P&Gのように、ブランドや商品を通じて人の生活体験をデザインする企業では、「機能」だけでなく「気分」や「物語」を作れる人が求められています。あなたの“共感する力”と“形にする力”は、そのままプロダクト開発やマーケティング、クリエイティブ職で活きる資質です。完璧を恐れず、小さくても自分の作品を外に出していくことで、あなたの世界は確実に広がっていきます。",
+        companies: ["アサヒグループホールディングス", "キリンホールディングス", "P&G"],
+      },
+      yskw: {
+        name: "チェンジャー（Changer）",
+        desc:
+"あなたは、「こういう現実は、やっぱりおかしいのではないか」と感じたとき、その違和感を胸の中だけで終わらせられない人です。ニュースで見る社会問題や、身の回りの不公平さ、地域の課題などに触れると、ただ悲しんだり怒ったりするだけでなく、「仕組みから変える方法はないのか」と考え始めてしまうのではないでしょうか。あなたの中には、“社会の側”に立って物事を見る視点が、自然に備わっています。 \n\nチェンジャータイプのあなたは、理想だけを語る人ではありません。ボランティアや寄付だけでは届かない領域があることも、なんとなく理解しているはずです。だからこそ、ビジネスやテクノロジー、制度設計といった“現実の手段”を使って、変化を起こそうとする姿勢を取ります。その道のりが長く、すぐに成果が見えないことも分かっている。それでもなお、「それでもやる価値がある」と感じられるテーマが、あなたの中にいくつかあるはずです。 \n\nボストン コンサルティング グループ（BCG）やマッキンゼー・アンド・カンパニーのような戦略コンサルティングファーム、神戸製鋼所のようにインフラ・産業構造に深く関わる企業では、「社会全体の仕組みをどう設計し直すか」という視点が重要になります。あなたの「理想を語る力」と「現実に目を向ける力」の両方は、そうした場所でこそ活かされます。ときどき、自分の感受性が強すぎてしんどくなることもあるかもしれませんが、その痛みをはっきりと感じ取れる人だからこそ、変えていける現実があります。あなたの中にある“これだけは譲れない”という感覚を、大切にしてあげてください。",
+        companies: ["ボストン コンサルティング グループ（BCG）", "マッキンゼー・アンド・カンパニー", "神戸製鋼所"],
+      },
+    };
+ const opposite = {
+      t: "y",
+      y: "t",
+      b: "s",
+      s: "b",
+      a: "k",
+      k: "a",
+      o: "w",
+      w: "o",
+    };
+
+    function scrollToQuestions() {
+      const el = document.getElementById("questionTop");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // 質問のDOM生成
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      questions.forEach((q) => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+
+        const meta = document.createElement("div");
+        meta.className = "question-meta";
+        // 軸名の付与（A/B/C/D）を簡易的に
+        let axisLabel = "";
+        if (q.no <= 25) axisLabel = "内外";
+        else if (q.no <= 50) axisLabel = "既存 / 新規";
+        else if (q.no <= 75) axisLabel = "データ / 生の声";
+        else axisLabel = "短期 / 長期";
+        meta.textContent = `Q${q.no}｜${axisLabel}`;
+        block.appendChild(meta);
+
+        const label = document.createElement("div");
+        label.className = "question-label";
+        label.textContent = q.text;
+        block.appendChild(label);
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        const choices = [
+          { value: 1, label: "1" },
+          { value: 2, label: "2" },
+          { value: 3, label: "3" },
+          { value: 4, label: "4" },
+          { value: 5, label: "5" },
+        ];
+
+        choices.forEach((c) => {
+          const opt = document.createElement("label");
+          opt.className = "option-item";
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "q" + q.no;
+          input.value = String(c.value);
+          opt.appendChild(input);
+          const span = document.createElement("span");
+          span.textContent = c.label;
+          opt.appendChild(span);
+          options.appendChild(opt);
+        });
+
+        block.appendChild(options);
+        container.appendChild(block);
+      });
+    }
+
+    renderQuestions();
+
+    function calculateResult() {
+      const errorText = document.getElementById("errorText");
+      errorText.style.display = "none";
+
+      // 回答チェック
+      for (let i = 1; i <= 100; i++) {
+        const radios = document.getElementsByName("q" + i);
+        let answered = false;
+        for (let r of radios) {
+          if (r.checked) {
+            answered = true;
+            break;
+          }
+        }
+        if (!answered) {
+          errorText.style.display = "inline";
+          const target = document.querySelector(`[name="q${i}"]`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          return;
+        }
+      }
+
+      // スコア初期化
+      const scores = {
+        t: 0,
+        y: 0,
+        b: 0,
+        s: 0,
+        a: 0,
+        k: 0,
+        o: 0,
+        w: 0,
+      };
+
+      // 1〜5: 1が最も同意、5が最も不同意
+      // v < 3: 正の側(positive)に (3 - v) 点
+      // v > 3: 反対側(opposite)に (v - 3) 点
+      questions.forEach((q) => {
+        const radios = document.getElementsByName("q" + q.no);
+        let value = 3;
+        for (let r of radios) {
+          if (r.checked) {
+            value = parseInt(r.value, 10);
+            break;
+          }
+        }
+        if (value < 3) {
+          scores[q.positive] += (3 - value);
+        } else if (value > 3) {
+          const opp = opposite[q.positive];
+          scores[opp] += (value - 3);
+        }
+      });
+
+      // タイプ決定
+      const first = scores.t >= scores.y ? "t" : "y";
+      const second = scores.b >= scores.s ? "b" : "s";
+      const third = scores.a >= scores.k ? "a" : "k";
+      const fourth = scores.o >= scores.w ? "o" : "w";
+      const code = first + second + third + fourth;
+
+      const result = typeData[code];
+
+      const resultSection = document.getElementById("resultSection");
+      const resultCodeBadge = document.getElementById("resultCodeBadge");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultDesc = document.getElementById("resultDesc");
+      const companyList = document.getElementById("companyList");
+
+      if (!result) {
+        resultCodeBadge.textContent = code;
+        resultTitle.textContent = "診断エラー";
+        resultDesc.textContent =
+          "内部ロジック上のエラーが発生しました。すみませんが、もう一度お試しください。";
+        companyList.innerHTML = "";
+        resultSection.style.display = "block";
+        resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      resultCodeBadge.textContent = code.toUpperCase();
+      resultTitle.textContent = result.name;
+      resultDesc.textContent = result.desc;
+
+      const companiesHTML =
+        '<div class="company-list-title">あなたと相性が良さそうな企業イメージ</div>' +
+        '<div class="company-pill-wrap">' +
+        result.companies
+          .map((c) => `<div class="company-pill">${c}</div>`)
+          .join("") +
+        "</div>";
+      companyList.innerHTML = companiesHTML;
+
+      resultSection.style.display = "block";
+      resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>
